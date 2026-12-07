@@ -54,7 +54,7 @@ export const updateAppSettingsSchema = z
   })
   .partial()
   .refine((value) => Object.keys(value).length > 0, {
-    message: 'Provide at least one setting to change',
+    error: 'Provide at least one setting to change',
   });
 
 export type AppSettingsDto = z.output<typeof appSettingsSchema>;

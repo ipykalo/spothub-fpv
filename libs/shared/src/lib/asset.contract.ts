@@ -46,7 +46,7 @@ export type AssetStatus = (typeof AssetStatus)[keyof typeof AssetStatus];
 export const requestUploadSchema = z.object({
   fileName: z.string().trim().min(1, 'A file needs a name').max(255),
   mime: z.enum(ALLOWED_IMAGE_MIME, {
-    message: 'Only JPEG, PNG, WebP and AVIF images can be uploaded',
+    error: 'Only JPEG, PNG, WebP and AVIF images can be uploaded',
   }),
   sizeBytes: z.coerce
     .number()

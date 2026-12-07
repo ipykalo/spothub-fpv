@@ -118,7 +118,7 @@ export const createPostSchema = postFields.extend({
 export const updatePostSchema = postFields
   .partial()
   .refine((value) => Object.keys(value).length > 0, {
-    message: 'Provide at least one field to update',
+    error: 'Provide at least one field to update',
   });
 
 /** One image uploaded to a post, at addresses that do not expire (`postImageUrl`). */

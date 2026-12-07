@@ -12,7 +12,7 @@ export const MAX_BUILD_VIDEOS = 20;
  */
 export const createBuildVideoSchema = z.object({
   link: youTubeLinkSchema.refine((video) => video !== null, {
-    message: 'Paste a link to a YouTube video',
+    error: 'Paste a link to a YouTube video',
   }),
   title: z
     .string()

@@ -169,7 +169,7 @@ export const updateSpotSchema = spotFields
     isDraft: z.literal(false).optional(),
   })
   .refine((value) => Object.keys(value).length > 0, {
-    message: 'Provide at least one field to update',
+    error: 'Provide at least one field to update',
   });
 
 /** What a location captured from a GPS fix is called until someone names it. */

@@ -46,14 +46,14 @@ export const createRepairSchema = repairFields
     currency: repairFields.shape.currency.default(null),
   })
   .refine((value) => value.cost === null || value.currency !== null, {
-    message: 'A cost needs a currency',
+    error: 'A cost needs a currency',
     path: ['currency'],
   });
 
 export const updateRepairSchema = repairFields
   .partial()
   .refine((value) => Object.keys(value).length > 0, {
-    message: 'Provide at least one field to update',
+    error: 'Provide at least one field to update',
   });
 
 export const repairSchema = z.object({

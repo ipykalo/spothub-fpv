@@ -137,7 +137,7 @@ export const createBuildSchema = newBuildFields
 export const updateBuildSchema = buildFields
   .partial()
   .refine((value) => Object.keys(value).length > 0, {
-    message: 'Provide at least one field to update',
+    error: 'Provide at least one field to update',
   })
   .refine(retiredAfterBuilt, RETIRED_DATE_ISSUE)
   .refine(pricedInACurrency, PRICE_CURRENCY_ISSUE);
