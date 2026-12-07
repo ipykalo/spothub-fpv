@@ -33,8 +33,10 @@
 
   @if (build().coverUrl) {
     <!-- Full-bleed: the negative margin cancels the card's padding, and a
-         fixed ratio keeps a row of cards aligned whatever the photo's shape. -->
-    <div class="relative -mx-4 aspect-video w-[calc(100%+2rem)] overflow-hidden bg-surface-high">
+         fixed ratio keeps a row of cards aligned whatever the photo's shape.
+         It lets clicks through: being positioned, it paints over the title
+         link's stretched layer, and a click on the photo opened nothing. -->
+    <div class="pointer-events-none relative -mx-4 aspect-video w-[calc(100%+2rem)] overflow-hidden bg-surface-high">
       <!-- The thumbnail, blurred, until the cover paints over it. -->
       @if (placeholder(); as thumb) {
         <img
