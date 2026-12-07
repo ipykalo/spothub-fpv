@@ -328,6 +328,15 @@ The rules that keep Tailwind and Angular Material from fighting:
   resolving some peer sets from an old lockfile: drop those packages' lock
   entries and install again, or install once with `npx npm@11`, then let
   npm 10 run `npm install` so `npm ci` (CI, the images) accepts the lock.
+  **A third override is scoped, not a pin**: `@swc/cli` → `chokidar ^6`.
+  Angular 22.3's compiler hoists chokidar 6, and `@swc/cli` — never
+  installed, only an optional peer of `@nx/js` — asks for 5, which npm
+  refuses to resolve. **Moving Angular or Nx a minor at a time defeats npm
+  10's incremental resolver** (their packages pin each other as peers):
+  delete every lock entry of the family, nested ones included, run
+  `npm install` twice, and check with `npm ci` before committing.
+  **Nx has to support the Angular release**: Angular 22.3's architect added
+  an `exports` map, and Nx before 23.3.3 imported a file path it now refuses.
 - `prisma generate` runs via postinstall. If types from `@prisma/client` are
   missing, run it manually before debugging anything else.
 - The Alpine runtime needs the musl binary target — already set in

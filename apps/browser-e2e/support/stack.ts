@@ -94,9 +94,9 @@ export function createPilot(): Pilot {
   );
 
   const token = jwt.sign(
-    { sub: id, email, role: 'USER', sid: session },
+    { email, role: 'USER', sid: session },
     setting('JWT_ACCESS_SECRET'),
-    { expiresIn: '30m' },
+    { expiresIn: '30m', subject: id },
   );
 
   return { id, email, token };

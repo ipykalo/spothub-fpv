@@ -59,7 +59,7 @@ export class FlightLogsApi {
   upload(ticket: LogUploadTicketDto, file: File): Observable<number> {
     const request = new HttpRequest('PUT', ticket.uploadUrl, file, {
       headers: new HttpHeaders({ 'Content-Type': ticket.contentType }),
-      reportProgress: true,
+      reportUploadProgress: true,
     });
 
     return this.http.request(request).pipe(

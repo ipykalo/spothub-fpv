@@ -74,7 +74,7 @@ export const createPartSchema = partFields.extend({
 export const updatePartSchema = partFields
   .partial()
   .refine((value) => Object.keys(value).length > 0, {
-    message: 'Provide at least one field to update',
+    error: 'Provide at least one field to update',
   });
 
 /** A price capture or a purchase. Several rows per part are expected. */
@@ -107,7 +107,7 @@ export const createPartSourceSchema = partSourceFields
     quantity: partSourceFields.shape.quantity.default(1),
   })
   .refine((value) => !value.isPurchase || value.price !== null, {
-    message: 'A purchase needs a price',
+    error: 'A purchase needs a price',
     path: ['price'],
   });
 
@@ -118,7 +118,7 @@ export const createPartSourceSchema = partSourceFields
 export const updatePartSourceSchema = partSourceFields
   .partial()
   .refine((value) => Object.keys(value).length > 0, {
-    message: 'Provide at least one field to update',
+    error: 'Provide at least one field to update',
   });
 
 export const partUnitFields = z.object({
@@ -143,7 +143,7 @@ export const createPartUnitSchema = partUnitFields.extend({
 export const updatePartUnitSchema = partUnitFields
   .partial()
   .refine((value) => Object.keys(value).length > 0, {
-    message: 'Provide at least one field to update',
+    error: 'Provide at least one field to update',
   });
 
 export const partUnitSchema = z.object({

@@ -48,6 +48,14 @@ export default tseslint.config(
       },
     },
     rules: {
+      // New in typescript-eslint 8.74's strict preset, with no way to exempt a
+      // class. Angular Material and Nest declare plain option bags as classes
+      // (MatSnackBarConfig, NestApplicationContextOptions), and an object
+      // literal is how their own docs pass them; all 75 hits were that. The
+      // rule guards a class with methods or private state, which none of these
+      // have, and wrapping every snack bar call in `new MatSnackBarConfig()`
+      // would buy nothing.
+      '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
       // A dropped promise in a controller silently swallows failures.
       '@typescript-eslint/no-floating-promises': 'error',
       '@typescript-eslint/no-misused-promises': [

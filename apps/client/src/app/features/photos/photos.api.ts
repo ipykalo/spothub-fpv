@@ -38,7 +38,7 @@ export class PhotosApi {
       // Part of what was signed, so it must match the ticket exactly or
       // storage answers with a signature mismatch.
       headers: new HttpHeaders({ 'Content-Type': ticket.contentType }),
-      reportProgress: true,
+      reportUploadProgress: true,
     });
 
     return this.http.request(request).pipe(

@@ -76,7 +76,7 @@ export const updateAdminUserSchema = z
   })
   .partial()
   .refine((value) => Object.keys(value).length > 0, {
-    message: 'Provide at least one change',
+    error: 'Provide at least one change',
   });
 
 /** How much of their storage a pilot has used. */
