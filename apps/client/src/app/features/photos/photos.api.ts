@@ -28,8 +28,7 @@ export class PhotosApi {
   /**
    * Step two: the bytes go straight to object storage, not through our API.
    *
-   * Emits progress as a percentage so the tile can fill while a phone photo
-   * uploads. The auth interceptor deliberately leaves this request alone —
+   * Emits 100 once the bytes have landed. The auth interceptor deliberately leaves this request alone —
    * the signature is in the query string, and storage rejects a request that
    * also carries an Authorization header.
    */
@@ -38,7 +37,11 @@ export class PhotosApi {
       // Part of what was signed, so it must match the ticket exactly or
       // storage answers with a signature mismatch.
       headers: new HttpHeaders({ 'Content-Type': ticket.contentType }),
-      reportUploadProgress: true,
+      // No progress option: the app's HTTP runs on fetch, which cannot report
+      // upload progress, and Angular's fetch backend throws on
+      // `reportUploadProgress` rather than ignore it. The deprecated
+      // `reportProgress` only ever gave download progress, so the bar has
+      // always gone from 0 to done in one step.
     });
 
     return this.http.request(request).pipe(
